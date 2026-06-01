@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The American Uninsured</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400;1,600&family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16130d;
+    --paper:#f3ede1;
+    --paper-deep:#e9e1d0;
+    --blood:#8b1a1a;
+    --rule:#16130d;
+    --muted:#5c544440;
+    --faint:#6b6354;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Spectral',Georgia,serif;
+    font-size:19px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(139,26,26,0.018) 0%, transparent 38%),
+      radial-gradient(circle at 88% 92%, rgba(22,19,13,0.025) 0%, transparent 42%);
+  }
+  /* grain overlay */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 28px;}
+
+  /* ---- MASTHEAD ---- */
+  header.masthead{
+    background:var(--ink);
+    color:var(--paper);
+    padding:62px 0 40px;
+    border-bottom:5px double var(--paper);
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(139,26,26,0.22) 0%, transparent 55%);
+  }
+  .kicker{
+    font-family:'Archivo',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.32em;
+    font-size:11px;
+    color:#c9a86a;
+    margin-bottom:26px;
+    display:block;
+  }
+  h1.title{
+    font-family:'Archivo Black',sans-serif;
+    font-weight:900;
+    font-size:clamp(2.9rem,9vw,5.4rem);
+    line-height:0.92;
+    letter-spacing:-0.022em;
+    margin-bottom:22px;
+    text-transform:uppercase;
+  }
+  .subtitle{
+    font-family:'Spectral',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.05rem,2.6vw,1.4rem);
+    line-height:1.4;
+    color:rgba(243,237,225,0.82);
+    max-width:560px;
+    border-left:3px solid var(--blood);
+    padding-left:18px;
+  }
+  .standfirst{
+    font-family:'Archivo',sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:rgba(243,237,225,0.5);
+    margin-top:34px;
+  }
+
+  /* ---- BODY ---- */
+  article{padding:54px 0 30px;}
+
+  .lede > p:first-of-type::first-letter{
+    font-family:'Archivo Black',sans-serif;
+    float:left;
+    font-size:5.1rem;
+    line-height:0.74;
+    padding:8px 14px 0 0;
+    color:var(--blood);
+  }
+
+  p{margin-bottom:1.32em;}
+  .lede p{font-size:1.08rem;}
+
+  /* the gut-punch single line */
+  .breakline{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:clamp(1.3rem,3.4vw,1.7rem);
+    line-height:1.32;
+    text-align:center;
+    color:var(--blood);
+    margin:2em 0;
+    padding:0 10px;
+  }
+
+  h2.section{
+    font-family:'Archivo Black',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(1.05rem,2.8vw,1.35rem);
+    letter-spacing:-0.01em;
+    line-height:1.08;
+    margin:2.6em 0 0.9em;
+    padding-top:1.5em;
+    border-top:2px solid var(--ink);
+    position:relative;
+  }
+  h2.section .num{
+    display:block;
+    font-family:'Archivo',sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:0.3em;
+    color:var(--blood);
+    margin-bottom:10px;
+  }
+
+  /* pull stat */
+  .stat{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin:1.7em 0;
+    padding:18px 22px;
+    background:var(--paper-deep);
+    border-left:4px solid var(--blood);
+  }
+  .stat .fig{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(1.8rem,5vw,2.5rem);
+    line-height:1;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .stat .cap{
+    font-family:'Archivo',sans-serif;
+    font-size:13px;
+    line-height:1.4;
+    color:var(--faint);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+
+  /* two-number comparison block */
+  .versus{
+    margin:2.2em 0;
+    border:2px solid var(--ink);
+  }
+  .versus .row{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .versus .cell{
+    padding:20px 22px;
+  }
+  .versus .cell.survey{
+    background:var(--paper-deep);
+    border-bottom:2px solid var(--ink);
+  }
+  .versus .cell.money{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .versus .lbl{
+    font-family:'Archivo',sans-serif;
+    font-size:10px;
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+    color:var(--faint);
+  }
+  .versus .cell.money .lbl{color:#c9a86a;}
+  .versus .big{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(1.5rem,4.4vw,2.1rem);
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .versus .desc{font-size:0.92rem;font-style:italic;line-height:1.4;}
+
+  em.term{font-style:italic;}
+  strong{font-weight:600;}
+
+  a.cite{
+    color:var(--blood);
+    text-decoration:none;
+    border-bottom:1px solid rgba(139,26,26,0.32);
+    font-weight:500;
+    transition:background 0.18s;
+  }
+  a.cite:hover{background:rgba(139,26,26,0.10);}
+  sup.ref{font-size:0.66em;line-height:0;vertical-align:super;}
+  sup.ref a{color:var(--blood);text-decoration:none;font-weight:700;padding:0 1px;}
+  sup.ref a:hover{text-decoration:underline;}
+
+  /* author note */
+  .authornote{
+    margin:3.4em 0 1em;
+    padding:34px 30px;
+    background:var(--ink);
+    color:var(--paper);
+    border-top:5px solid var(--blood);
+  }
+  .authornote .head{
+    font-family:'Archivo',sans-serif;
+    font-style:normal;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:#c9a86a;
+    margin-bottom:22px;
+  }
+  .authornote p{font-size:1.0rem;line-height:1.6;color:rgba(243,237,225,0.9);}
+  .authornote .alone{
+    font-family:'Spectral',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.35rem;
+    text-align:center;
+    color:var(--paper);
+    margin:1.4em 0;
+  }
+
+  /* sources */
+  .sources{
+    padding:40px 0 80px;
+    border-top:2px solid var(--ink);
+    margin-top:2.4em;
+  }
+  .sources h3{
+    font-family:'Archivo Black',sans-serif;
+    text-transform:uppercase;
+    font-size:14px;
+    letter-spacing:0.04em;
+    margin-bottom:22px;
+  }
+  .sources ol{list-style:none;counter-reset:s;}
+  .sources li{
+    counter-increment:s;
+    font-family:'Archivo',sans-serif;
+    font-size:13px;
+    line-height:1.5;
+    padding:9px 0 9px 38px;
+    position:relative;
+    border-bottom:1px solid var(--muted);
+  }
+  .sources li::before{
+    content:counter(s);
+    position:absolute;left:0;top:9px;
+    font-family:'Archivo Black',sans-serif;
+    font-size:12px;
+    color:var(--blood);
+    width:26px;text-align:right;
+  }
+  .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--blood);}
+  .sources a:hover{color:var(--blood);}
+  .sources .pub{color:var(--faint);}
+
+  footer.colophon{
+    background:var(--ink);
+    color:rgba(243,237,225,0.55);
+    font-family:'Archivo',sans-serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-align:center;
+    padding:30px 20px;
+    line-height:1.7;
+  }
+  footer.colophon strong{color:#c9a86a;font-weight:600;}
+
+  @media(min-width:620px){
+    .versus .row{grid-template-columns:1fr 1fr;}
+    .versus .cell.survey{border-bottom:none;border-right:2px solid var(--ink);}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <span class="kicker">A Reckoning in Two Sets of Books</span>
+    <h1 class="title">The American<br>Uninsured</h1>
+    <p class="subtitle">How Timmy broke his arm, and now Timmy and his family live in a car.</p>
+    <div class="standfirst">All figures federal or federally derived &nbsp;&middot;&nbsp; Sourced &amp; linked below</div>
+  </div>
+</header>
+
+<article>
+<div class="wrap">
+
+  <div class="lede">
+    <p>Timmy's father has health insurance. Start there, because the whole story turns on it. He is not one of the uninsured. He has a card in his wallet, a line item on his pay stub, an employer who mentions the benefit at the holiday party as proof of what a good place it is to work. By every official measure the government publishes, Timmy's family is a success story. They are inside the 92 percent. The system worked for them.</p>
+
+    <p>Then Timmy fell off the monkey bars on a Tuesday afternoon and broke his arm, and within eighteen months the family was living in a car.</p>
+  </div>
+
+  <p>There is no contradiction in those two sentences. There is only the distance between the two ways America counts what its medical care costs: the way that produces a comforting number for a press release, and the way that produces a family sleeping in a Honda in a Walmart parking lot. This essay is about how to tell those two countings apart. It is also about a single method, durable and portable, for never again being fooled by the first kind. The method is simple enough to state in one sentence, and the rest of this is just proof that it works: when the government hands you a headline built on a survey or an index, do not argue with it, walk around it, find the number built from dollars that someone was legally required to report, and measure how far the two sit apart. The distance is the lie.</p>
+
+  <p>Healthcare is the cleanest place in American life to run that test, because the two numbers are not close. They are not even in the same universe.</p>
+
+  <h2 class="section"><span class="num">I</span>The Number Built to Look Small</h2>
+
+  <p>The headline is that 92 percent of Americans have health insurance and only 27.1 million people, about 8 percent, are uninsured. The <a class="cite" href="https://www.census.gov/library/publications/2025/demo/p60-288.html" target="_blank" rel="noopener">Census Bureau publishes it</a><sup class="ref"><a href="#s1">1</a></sup> every September. Every official, of either party, who wants to say the system fundamentally works reaches for that 8 percent the way a drowning man reaches for a rope.</p>
+
+  <p>Now read the definition, because the trick is buried in a single word. You are counted as <em class="term">uninsured</em> only if you had zero coverage for all 365 days of the year. One covered day, just one, and the survey files you under <em class="term">insured</em>. Lose your employer plan in March when you lose the job, go bare through the summer, claw back onto something in December, and the United States government records you, officially, as a person with health insurance that year. The number does not measure who can get care. It does not measure who can afford care. It measures who was totally, continuously, uninterruptedly bare for an entire calendar year, which is, by deliberate design, the smallest group the question is capable of producing. It is the U-3 of healthcare: technically accurate, and built from the ground up to be small.</p>
+
+  <p>The Census cannot even hold its own story together across its own instruments. The Current Population Survey, which asks whether you had coverage at any point in the year, reported the rate held flat. The American Community Survey, the largest household survey in the entire country, which measures coverage at a single point in time, <a class="cite" href="https://www.census.gov/library/publications/2025/acs/acsbr-024.html" target="_blank" rel="noopener">reported the rate rose, from 7.9 to 8.2 percent</a><sup class="ref"><a href="#s2">2</a></sup> in one year. Same bureau. Same calendar year. Two surveys, two answers, and the divergence is driven by people churning in and out of Medicaid as the pandemic-era continuous-enrollment rule expired and the states began throwing people off the rolls. The "92 percent covered" figure is not a fact about the condition of the country. It is an artifact of which survey a person decides to quote and exactly how the question was worded. Change the instrument, change the truth. That is not how facts behave. That is how marketing behaves.</p>
+
+  <p>So ask the harder question. Not <em class="term">do you possess an insurance card</em>, which is what the Census effectively asks, but <em class="term">are you actually covered, and can you afford to walk into a doctor's office and use it.</em> The <a class="cite" href="https://www.commonwealthfund.org/publications/surveys/2024/nov/state-health-insurance-coverage-us-2024-biennial-survey" target="_blank" rel="noopener">Commonwealth Fund asked precisely that</a><sup class="ref"><a href="#s3">3</a></sup> of working-age adults, and the answer is the real silhouette of the thing. Only 56 percent had adequate coverage for the full year. The remaining 44 percent fell into one of three holes: uninsured outright, insured but hit a coverage gap during the year, or underinsured, holding a card they could not afford to use because their out-of-pocket exposure consumed more than a tenth of their household income, or more than a twentieth if they were already poor. On a base of roughly 196 million working-age adults, that 44 percent works out to about 86 million people.</p>
+
+  <div class="versus">
+    <div class="row">
+      <div class="cell survey">
+        <div class="lbl">The Survey Says</div>
+        <div class="big">27 million</div>
+        <div class="desc">uninsured &mdash; defined as bare all 365 days</div>
+      </div>
+      <div class="cell money">
+        <div class="lbl">The Harder Question Says</div>
+        <div class="big">86 million</div>
+        <div class="desc">working-age adults not adequately covered</div>
+      </div>
+    </div>
+  </div>
+
+  <p>Hold those against each other. The distance between them, nearly 60 million Americans, is the entire population the survey was constructed not to see. They have cards. They have deductions on their pay stubs. They are, in the language of the press release, covered. And they cannot afford to get sick. Timmy's family lives in that 60-million gap, and they lived there the entire time, before the monkey bars and after, fully "insured" on the way into the parking lot.</p>
+
+  <h2 class="section"><span class="num">II</span>The Dollars That Settle It</h2>
+
+  <p>When a survey and a pile of money disagree about the state of the world, believe the money. A survey asks human beings questions, and the answers can be shaped by how you ask, whom you ask, what you let them say, and how you define the words. Money is different. Money is what was actually sent, actually paid, actually written off, actually filed with a regulator under penalty of law. It does not adjust itself to produce a flattering headline. It is the closest thing the political economy offers to a confession.</p>
+
+  <p>So follow the money out of Timmy's broken arm, because this is where the abstraction becomes a family in a car. The emergency room stabilized the fracture, because a federal law requires emergency rooms to stabilize anyone who comes through the door regardless of ability to pay. That is the one piece of the system that behaved humanely, and it is also the most expensive possible place to set a bone. Then the bills began arriving, and they did not stop. The facility fee. The imaging. The radiologist who read the X-ray, somehow out of network despite working inside an in-network hospital. The orthopedist. The follow-up visits. The recast when it did not heal straight. The second opinion. Every one of those charges ran first against the deductible, the multi-thousand-dollar wall the family had to pay entirely out of pocket before the insurance contributed a single dollar. The "coverage" did not begin until the family had already been hollowed out. By the time the insurer started paying its share, the savings were gone, the credit cards were full, and the rent was late.</p>
+
+  <p>Now multiply Timmy by a nation, and you get figures that no coverage survey will ever put in a headline, because they come from the ledger instead of the questionnaire. There is <a class="cite" href="https://files.consumerfinance.gov/f/documents/cfpb_medical-debt-burden-in-the-united-states_report_2022-03.pdf" target="_blank" rel="noopener">88 billion dollars in medical bills sitting in collections</a><sup class="ref"><a href="#s4">4</a></sup> in this country, touching one in five Americans. That number is not from a survey of how people feel about their bills. It is scraped from the credit bureaus, from real accounts that real collection agencies are really pursuing, with real consequences for credit scores, apartment applications, and job background checks.</p>
+
+  <div class="stat">
+    <div class="fig">$88B</div>
+    <div class="cap">in medical bills in collections &mdash; affecting one in five Americans, per the CFPB</div>
+  </div>
+
+  <p>And it survived a deliberate effort to make it disappear: after the three major credit bureaus voluntarily wiped most medical debt off consumer reports in 2022, an act of charity that was really an admission of how distorting the debt had become, <a class="cite" href="https://wayback.archive-it.org/23481/20250929031102/https://www.consumerfinance.gov/about-us/newsroom/cfpb-finds-15-million-americans-have-medical-bills-on-their-credit-reports/" target="_blank" rel="noopener">15 million Americans still had more than 49 billion dollars</a><sup class="ref"><a href="#s5">5</a></sup> in medical collections left over, concentrated in the South and in low-income communities, which is to say concentrated in places like Timmy's. Across the working-age population, roughly 72 million adults, about 41 percent, carry medical debt or are wrestling with medical bill problems. Of the people who hold that debt, nearly half owe 2,000 dollars or more, one in five owe 5,000 dollars or more, and, in the detail that should end the argument, half of all that debt is for the treatment of an ongoing condition. Not a catastrophe. Not a freak accident. A chronic illness, billed over and over, until the having of a body that does not work correctly becomes a financial sentence served in monthly installments.</p>
+
+  <p>These people are not the uninsured. This is the crucial inversion. You cannot generate 88 billion dollars in collections from the 27 million people the system never let through the door, because the uninsured do not get billed into collections, they simply do not get the care. Collections are downstream of treatment. To owe a hospital, you must first have been a patient, and to be a patient with debt, you very likely had insurance that turned out to be a costume. This is the debt of the covered. It is what "insured" actually means once you stop reading the wallet and start reading the ledger. The 88 billion is the financial autopsy of the 86 million, and it lists the cause of death the coverage survey swore up and down was nothing serious.</p>
+
+  <p>The hospitals confirm it from the other side of the transaction, in their own audited books, which is to say in numbers they cannot fudge without committing securities fraud. American hospitals have <a class="cite" href="https://www.aha.org/fact-sheets/2020-01-06-fact-sheet-uncompensated-hospital-care-cost" target="_blank" rel="noopener">absorbed almost 745 billion dollars in uncompensated care since 2000</a><sup class="ref"><a href="#s6">6</a></sup>: care delivered for which no payment was ever received, written off the books as bad debt or charity. That is the institutional shadow of every Timmy who could not pay, totaled across a quarter century. And the machinery for extracting payment has metastasized into something genuinely grotesque: hospitals now spend tens of billions a year not on care, but on the administrative war to make insurers pay for care already delivered, employing whole battalions of billing clerks and appeals specialists whose entire economic function is to fight the insurance company the patient was paying precisely so this fight would not happen. A measurable fraction of what gets triumphantly reported as American "healthcare job growth" is not healthcare in any sense a sick person would recognize. It is the labor cost of the argument over who pays the bill. That is a scandal large enough to deserve its own essay, and it will get one. For now, note only that even the jobs are partly a mirage, and keep moving.</p>
+
+  <h2 class="section"><span class="num">III</span>The Cost, Laundered Two Ways</h2>
+
+  <p>Here the method earns its keep, because the government will look you in the eye and tell you that medical costs are barely rising at all.</p>
+
+  <p>The number it uses for that claim is the medical care component of the <a class="cite" href="https://www.bls.gov/cpi/factsheets/medical-care.htm" target="_blank" rel="noopener">Consumer Price Index</a><sup class="ref"><a href="#s7">7</a></sup>, and as of the spring of 2026 it runs at roughly 3 percent a year, right in line with or even below general inflation. Hold that number up. Three percent. That is the official, published, on-the-record story of what is happening to the price of American medicine. It is the comparison baseline for everything that follows. Keep it pinned to the wall, at 3 percent, and watch what the actual dollars do as they run past it.</p>
+
+  <p>First, set aside the sheer oddity, which everyone has agreed not to notice, that the <strong>Bureau of Labor Statistics</strong>, an agency created to count workers and wages and strikes and housed inside the Department of Labor, is the body that decides for 335 million people what their healthcare costs. The department whose institutional purpose is the management of labor produces the number that sets the Social Security raise, indexes the tax brackets, and serves as the deflator that determines whether the country got richer or poorer last year. There is no clean reason for that arrangement. There is only the fact of it, and the fact that it has never once been inconvenient for the people who benefit from a low number.</p>
+
+  <p>But take the index entirely on its own terms, grant it every good intention, and it still cannot tell you the truth about what care costs, because of how it is built. It quality-adjusts: if this year's treatment is judged better than last year's, the statisticians subtract the value of the improvement from the price, so that a bill which went up in dollars can be recorded as flat or even falling in the index. It weights to out-of-pocket spending, which mutes the enormous share of medical cost that flows through premiums. And hospital and physician services together, the most expensive and most consequential encounters in an American life, the encounters that bankrupt people, make up less than half of the index, about 47 percent. The result is a number that can sit placidly at 3 percent while the thing it claims to measure does something violent. The index is not fabricated. Nobody is making up data in a back room. It is constructed, lawfully and transparently, and the construction smooths and mutes and adjusts the real growth down to less than half its true magnitude.</p>
+
+  <p>This is the deeper thing, and it has to be named precisely, because it is not the same as "the numbers are wrong." The official numbers are not merely imperfect or noisy. They are engineered to mislead, and the proof of engineering rather than error is the direction. Random error scatters. These errors all point the same way, the flattering way, every single time, across every metric, decade after decade. The uninsured count is built small. The cost index is built low. An honest instrument makes mistakes in both directions. This one only ever errs toward comfort. And there is a trap waiting for anyone who notices the rot, which is to lunge for some "true" number peddled by a skeptic, a figure that almost always turns out to be the government's own number with a panicked multiplier bolted onto it, the identical lie wearing the opposite coat. The honest move is to trust neither the soothing official figure nor the hysterical correction. The honest move is to refuse the index altogether and go to the dollars, because the dollars were reported under legal compulsion and have no opinion about your peace of mind.</p>
+
+  <p>So go to the dollars. The Centers for Medicare and Medicaid Services keeps a second set of books on American healthcare, through its Office of the Actuary, and that set is not an index. It is an accounting. It counts the <a class="cite" href="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical" target="_blank" rel="noopener">actual dollars spent on healthcare</a><sup class="ref"><a href="#s8">8</a></sup> in the United States, assembled from claims and provider records, the same hard administrative species of data that a tax return belongs to. The count: 5.3 trillion dollars in 2024. Fifteen thousand four hundred and seventy-four dollars for every living person in the country, infant and centenarian alike. Up 7.2 percent in a single year, the second consecutive year above 7 percent, now devouring 18.0 percent of the entire American economy, and projected by CMS itself to keep outrunning economic growth every year through 2033.</p>
+
+  <div class="versus">
+    <div class="row">
+      <div class="cell survey">
+        <div class="lbl">The Index Says</div>
+        <div class="big">~3%</div>
+        <div class="desc">medical CPI, the price of care, per the BLS</div>
+      </div>
+      <div class="cell money">
+        <div class="lbl">The Accounting Says</div>
+        <div class="big">7.2%</div>
+        <div class="desc">actual national health spending growth, per CMS</div>
+      </div>
+    </div>
+  </div>
+
+  <p>Put the two numbers in the same sentence and let them fight. The index says the price of medical care rose about 3 percent. The accounting says the nation's actual medical spending rose 7.2 percent. Same year, same country, same federal government issuing both. One number is a smoothed, quality-adjusted, out-of-pocket-weighted basket designed to sit still. The other is the sum of the dollars that actually moved. And the dollars grew at more than twice the rate of the index built to track them. A defender will say, correctly, that spending growth includes volume, that Americans consumed more care as the population aged and chronic disease spread, not only higher prices. That is true, and it is also the point. The index strips the volume out and calls the remainder "inflation," which lets it report 3 percent while the actual burden on the actual economy grows at 7. The thing that lands on the country is the spending, not the index. The index is what they show you. The spending is what happens to you.</p>
+
+  <p>And the single most honest number in the entire domain is the one with a household's signature on it: the premium, the bill a family actually pays to be allowed to keep the card. The <a class="cite" href="https://www.kff.org/health-costs/annual-family-premiums-for-employer-coverage-rise-6-in-2025-nearing-27000-with-workers-paying-6850-toward-premiums-out-of-their-paychecks/" target="_blank" rel="noopener">average family premium for employer-sponsored coverage reached 26,993 dollars in 2025</a><sup class="ref"><a href="#s9">9</a></sup>, with the worker personally paying 6,850 of that out of their own paycheck and the employer covering the rest, which is simply deferred wages the worker never sees. That premium <a class="cite" href="https://www.kff.org/health-costs/2024-employer-health-benefits-survey/" target="_blank" rel="noopener">rose 52 percent over the decade</a><sup class="ref"><a href="#s10">10</a></sup> from 2014 to 2024. The deductible underneath it, the wall Timmy's family slammed into before their coverage paid anything, rose 47 percent over the same decade for single coverage. A family health plan now costs about as much as a new car, paid for in full, every year, forever, with nothing to show for it at the end of the year but the right to do it again.</p>
+
+  <p class="breakline">Three percent, says the index. Seven percent, says the spending. Fifty-two percent over a decade, says the bill with the signature on it. Only one of the three is assembled from money, and it is the one that put Timmy's family in the car.</p>
+
+  <h2 class="section"><span class="num">IV</span>The Door Marked Charity, and the State That Bolts It Shut</h2>
+
+  <p>There is supposed to be a backstop under all of this, and there is, sort of, which makes the way it fails even more revealing. For the uninsured and the underwater, the federally funded community health center, the FQHC, is the door that is not the emergency room. It is where a person without coverage is supposed to be able to get primary care on a sliding scale tied to income, so that a manageable problem gets managed early and cheaply instead of being neglected until it explodes into a crisis that forces an ER visit at ten or twenty times the cost. These centers <a class="cite" href="https://www.hrsa.gov/about/news/press-releases/high-quality-care-record-number-patients" target="_blank" rel="noopener">served 32.4 million patients in 2024</a><sup class="ref"><a href="#s11">11</a></sup>, and about 18 percent of them, roughly 5.8 million people, were uninsured. The clinics catch perhaps one in five of the officially uninsured and route them toward cheap preventive care instead of catastrophic emergency care. It is, measured honestly, almost the only thing in this entire story that actually saves anyone money, the system's one genuinely rational organ.</p>
+
+  <p>But the backstop is not hung evenly across the country, and whether it is there to catch you depends overwhelmingly on a political decision made by your governor and your state legislature, people Timmy's parents may never have voted for. The single largest determinant of whether an American has coverage at all is whether their state expanded Medicaid under the law that made expansion optional. In the states that refused expansion, <a class="cite" href="https://www.kff.org/uninsured/issue-brief/key-facts-about-the-uninsured-population/" target="_blank" rel="noopener">the uninsured rate runs near 14.5 percent; in the states that accepted it, about 8 percent</a><sup class="ref"><a href="#s12">12</a></sup>. Nearly twice as likely to be bare, for no reason other than the accident of which side of a state line you happened to break your arm on. About four in ten of all uninsured nonelderly Americans live in the ten holdout states, a concentration of exposure produced not by poverty or demography but by deliberate policy.</p>
+
+  <p>Timmy lives in Texas, so the story is as bad as the country permits it to be. Texas has the highest uninsured rate in the nation: 16.7 percent of the whole population by one federal measure, more than 19 percent of the nonelderly by another, and above 21 percent, better than one in five, among working-age adults. Massachusetts, which expanded Medicaid and built its own coverage architecture, sits near 3 percent. That is a six-fold gap between two states flying the same flag, a difference so large it makes the phrase "American healthcare" almost meaningless as a single category. In the community health centers of Texas and Georgia, the share of patients who are uninsured reaches 46 percent, against 19 percent in New York, because a state's refusal to expand Medicaid does not make its poor people disappear, it simply dumps them onto the safety net's doorstep with no coverage behind them, doubling the load on the one rational organ while starving it of the Medicaid dollars meant to keep it funded. The door marked charity is the busiest door in Texas, and the state has spent a decade making sure it stays that way, session after session, refusing the expansion that roughly 1.4 million low-income Texans would qualify for, on principle, the principle being that someone else's suffering is a price they are willing to have other people pay.</p>
+
+  <h2 class="section"><span class="num">V</span>The Bubble That Pops in the Dark</h2>
+
+  <p>Stand all the way back now and the shape of the whole machine resolves. The country spends 5.3 trillion dollars a year on medicine and buys, in exchange, a <a class="cite" href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/united-states_3517f35e-en.html" target="_blank" rel="noopener">life expectancy of 79 years</a><sup class="ref"><a href="#s13">13</a></sup>: two full years below the developed-world average, third worst among all the wealthy nations of the OECD, ahead of only Mexico and T&uuml;rkiye. More than twice the per-person spending of comparable countries, in exchange for a shorter life than their citizens enjoy. In any functioning market, paying double for a worse outcome is a signal that triggers correction, customers flee, the bad product dies. This market cannot send that signal, because nobody comparison-shops a heart attack from the floor of the emergency room, and no price is posted anywhere before the procedure is done and the bill arrives weeks later with numbers on it that bear no relationship to anything. So the prices climb and the premiums climb and the debt climbs, and the one line on the chart that refuses to climb is how long an American gets to live.</p>
+
+  <p>It is fair to call that a bubble. But it is essential to understand that this bubble will never give you the clean, cathartic satisfaction of a crash, and the people who say "it's unsustainable, it has to pop" are waiting for a detonation that by its nature cannot come. A financial bubble pops once, loudly, all at once, everywhere, and the price round-trips down to where it started. This thing has no single price to round-trip and no single day to circle on the calendar, because it does not pop globally. It pops continuously and locally, at the funding seams, one quiet failure at a time, while the aggregate sails on serene.</p>
+
+  <p>It pops at the <strong>fiscal seam</strong>, where the Medicare trust fund grinds toward a depletion date that every actuary knows and no politician will say into a microphone, the moment when the program cannot cover its scheduled obligations and someone must choose, by law, to cut benefits or cut provider payments or raise taxes, any of which is the burst, just denominated in legislation instead of share price.</p>
+
+  <p>It pops at the <strong>provider seam</strong>, where the rural hospital that could no longer survive on the reimbursement rates simply closes its doors, and a county becomes a place where you can be born and grow old but you cannot be born safely or die comfortably, because the nearest open bed is now ninety minutes away. That burst is happening right now, in specific named towns, while the national spending line stays perfectly smooth.</p>
+
+  <p>And it pops at the <strong>household seam</strong>, which is where Timmy is, where a family with a card and a job and a healed arm loses the apartment and moves into the car, because the national spending line stays smooth precisely by absorbing its collapse one broke household at a time. The system socializes the inflation, spreading it across everyone's premiums and everyone's taxes, and privatizes the ruin, dropping the whole of it onto whichever family happened to get sick this quarter. There is no crash to point at and assign blame for. There is only Timmy, in the Honda, a single data point the aggregate was specifically built to swallow without a ripple.</p>
+
+  <p>This is the final reason the smooth official headline is the misdirection and the hard local number is the warning that matters. The closed-hospital count, the medical-bankruptcy filing, the collections balance on a credit report, the trust-fund actuary's table: those are the leading indicators, and they are visible in the administrative records years before they ever disturb the serene national index. The index is the lagging number, and it hides the burst the same way the coverage survey hides the debt and the medical CPI hides the cost. Smoothness, in a system like this one, is not evidence of health. Smoothness is the symptom. It is the sound the machine makes while it eats the failures one at a time so that none of them ever get large enough to force a reckoning.</p>
+
+  <h2 class="section"><span class="num">VI</span>The Method, and the Family in the Car</h2>
+
+  <p>Every official healthcare number in this essay is built from a survey or an index, and every one carries a definition engineered to minimize the problem it claims to measure. The uninsured count uses a 365-day trick that erases anyone covered for even a day. The cost index quality-adjusts and reweights the real price growth down out of sight. The coverage rate measures whether you hold a card and pointedly never asks whether you can afford to use it. Each of these is defensible on its own narrow technical terms, which is exactly what makes the system so durable: every individual lie is a respectable methodological choice, and only the pattern gives it away. And the pattern is unmistakable, because they all err in the same direction, the comfortable one, the press-release one, every time.</p>
+
+  <p>And every single time you set the survey down and pick the money up, the dollars somebody was legally compelled to report, the number roughly doubles and the story turns inside out. Eight percent uninsured becomes 86 million inadequately covered. Three percent medical inflation becomes 7.2 percent spending growth and a family premium that doubled in a decade. A system that "fundamentally works" becomes 88 billion dollars in collections, 745 billion dollars in care the hospitals were never paid for, and a life expectancy below that of nations our politicians condescend to from podiums.</p>
+
+  <p>That is the method, and its whole value is that it outlives this one subject. It will work on the employment numbers and the inflation numbers and the poverty numbers and every other headline a government issues about the daily lives of the people it governs. Do not argue with the official figure on its own ground, because its ground was graded and leveled in advance to make you lose. Find the number the government was forced to keep in dollars, money that moved under legal compulsion, set it down beside the number the government chose to publish in a survey, and measure the gap between them with your own hands. The official figure tells you what they need to be true. The money tells you what is true. The distance between the two is not a discrepancy or a rounding error or a difference in methodology to be split. The distance is the entire story, and learning to read it is the closest thing to a superpower an ordinary citizen can acquire in a country that has industrialized the production of flattering numbers.</p>
+
+  <p>In American healthcare, that distance is measured in trillions of dollars and in millions of human bodies the survey was deliberately built not to count. One of those bodies belongs to a boy who fell off the monkey bars on an ordinary Tuesday. His father had health insurance the entire time, before the fall and after it, all the way into the parking lot. The insurance was never the thing that was going to save them, and the number that said they were fine was never measuring whether they were fine. It was measuring whether you would believe they were.</p>
+
+  <div class="authornote">
+    <div class="head">A Note From the Author</div>
+    <p>The author of this polemic has a marked personal interest in the lack of healthcare in this country.</p>
+    <p>The author suffers from Factor V Leiden, a genetic hypercoagulation condition. He has suffered strokes and multiple DVTs. He has survived mesenteric vein thrombosis and the loss of two feet of small intestine, portal vein thrombosis with a liver swollen to twice its normal size, and numerous esophageal varices. To make matters worse, over the years he has become deathly allergic to the injectable heparins, which now, instead of thinning his blood, cause it to clot.</p>
+    <p>The author lives in a state that did not expand Medicaid. He has no health insurance to see the oncologists he needs to stay alive. There are no FQHC centers near him staffed with oncology specialists. There are no charities that could help him obtain the medicines he needs for long-term survival. The author has had to drag the county he lives in into federal court for canceling his indigent care with no due process. That case is still pending.</p>
+    <p class="alone">By the time you read this, the author may have died.</p>
+    <p>Be aware of that, and take the words he wrote to heart, because you, or any of the people you love, could just as easily be where he is.</p>
+    <p>If you take away one thing, let it be this: everything above was written only to describe, in detail, the real way that healthcare is a myth to more than half the people living inside it.</p>
+  </div>
+
+  <div class="sources">
+    <h3>On the Sources</h3>
+    <p style="font-family:'Spectral',serif;font-size:1rem;line-height:1.6;margin-bottom:1.4em;color:var(--ink);">Several of the federal pages cited below were produced under prior agency leadership and then deleted from the government's own websites by the administration now dismantling those agencies. The clearest case is the Consumer Financial Protection Bureau, the source of the 88 billion dollar medical debt figure. In February 2025, Office of Management and Budget Director Russell Vought was installed as acting director of the CFPB, halted nearly all of its work, declined to draw the agency's funding, and presided over the deletion of its public record. Operatives from the Department of Government Efficiency took down the bureau's homepage and deleted its social media accounts. Then, in 2025, the CFPB removed roughly 1,700 pages, every press release, advisory, speech, and piece of testimony predating February 2025, offering no explanation, and redirected the public to a third-party web archive.</p>
+    <p style="font-family:'Spectral',serif;font-size:1rem;line-height:1.6;margin-bottom:1.4em;color:var(--ink);">Understand what that means for the citations here. The agency that documented 88 billion dollars in medical debt is the same agency being shut down, and the record of what it found was removed from public access by the people shutting it down. The original press releases announcing the findings no longer appear on the live CFPB site. They survive, where they survive at all, in the Bureau's own Archive-It collection, a captured snapshot rather than a living page, reachable only by a reader who already knows the original web address and goes looking for an archived version of it. The April 2024 release reporting that 15 million Americans held 49 billion dollars in medical collections is recoverable that way; the cite below points to the preserved capture. The point is not that the record was destroyed. It is that it was pulled out of reach. A finding the government once announced from the front of its website now exists only as an archived ghost of a page, and the live address that used to hold it shows something else entirely.</p>
+    <p style="font-family:'Spectral',serif;font-size:1rem;line-height:1.6;margin-bottom:1.4em;color:var(--ink);">The figure survives intact in this essay for that reason, and for more. The 2022 report that produced the 88 billion dollar number still sits, as of this writing, on the agency's own file server, even though the press release announcing it was deleted from the newsroom. The deletion swept the announcements but not the document repository, so the source outlived its own announcement: the CFPB erased the notice telling the public the report exists, while leaving the report itself reachable by anyone who already knew the file path. The 49 billion dollar figure survives as a captured snapshot in the Bureau's own web archive. And both figures were written into a March 2024 letter from the Senate Banking Committee that still sits on the Senate's own server, outside the reach of whoever cleaned out the CFPB. A government can pull its own agency's findings off the front of the public web. It is harder, though plainly not impossible, to reach the memory of every other institution, and every other server, that held the number too.</p>
+    <p style="font-family:'Spectral',serif;font-size:1rem;line-height:1.6;margin-bottom:1.4em;color:var(--ink);">The reversal runs deeper than deletion. The rule that would have removed medical bills from credit reports, the one the prior CFPB finalized, was vacated by a federal court on July 11, 2025, not over the agency's objection but, in the court's own words, upon the joint request of the Bureau and the industry plaintiffs who sued to stop it. Under its new leadership the CFPB switched sides and asked the court to strike down its own consumer-protection rule. The page that once announced the rule now displays only a notice of its death and the words "for reference only." The agency did not merely hide the finding. It joined the effort to undo what the finding was meant to fix.</p>
+    <p style="font-family:'Spectral',serif;font-size:1rem;line-height:1.6;margin-bottom:1.4em;color:var(--ink);">The author finds this sequence unseemly, and names it here precisely because it is the argument of this essay enacting itself in real time. The inconvenient number is the one that disappears. It is the one a government would rather you could not look up. That it survives at all is owed not to the government that produced it but to the institutions outside that government that thought to keep a copy. Where an original page has been removed, the citation below points to whatever still resolves. A reader who wants the underlying CFPB research will not find the deleted press releases in any archive, but will find the figure quoted, sourced, and dated in the Senate Banking Committee's March 21, 2024 letter to Director Chopra, which remains public at banking.senate.gov.</p>
+    <p style="font-family:'Spectral',serif;font-size:1rem;line-height:1.6;margin-bottom:1.4em;color:var(--ink);">On May 31, 2026, the author filed a Freedom of Information Act request with the CFPB, confirmation ID 2943026, demanding the deleted "Medical Debt Burden in the United States" report, the deleted press releases, and the records governing their removal, including any directive from the Office of Management and Budget or the DOGE Service authorizing the deletion. The agency has twenty business days to respond. Whether it produces records it indisputably created, claims it cannot find them, or simply lets the clock run, the response will be reported. An agency that cannot produce its own published work, on the record, in writing, will have said something the deleted webpage only implied.</p>
+    <h3 style="margin-top:1.6em;">Sources</h3>
+    <ol>
+      <li id="s1"><a href="https://www.census.gov/library/publications/2025/demo/p60-288.html" target="_blank" rel="noopener">Health Insurance Coverage in the United States: 2024</a> <span class="pub">&mdash; U.S. Census Bureau, Report P60-288 (CPS ASEC).</span></li>
+      <li id="s2"><a href="https://www.census.gov/library/publications/2025/acs/acsbr-024.html" target="_blank" rel="noopener">Health Insurance Coverage in the United States: 2024 (ACS)</a> <span class="pub">&mdash; U.S. Census Bureau, American Community Survey Brief.</span></li>
+      <li id="s3"><a href="https://www.commonwealthfund.org/publications/surveys/2024/nov/state-health-insurance-coverage-us-2024-biennial-survey" target="_blank" rel="noopener">The State of U.S. Health Insurance in 2024</a> <span class="pub">&mdash; The Commonwealth Fund Biennial Health Insurance Survey.</span></li>
+      <li id="s4"><a href="https://files.consumerfinance.gov/f/documents/cfpb_medical-debt-burden-in-the-united-states_report_2022-03.pdf" target="_blank" rel="noopener">Medical Debt Burden in the United States (the $88 billion figure, p. 2)</a> <span class="pub">&mdash; Consumer Financial Protection Bureau, February 2022. The primary report. The press release announcing it was deleted from the CFPB newsroom; the report PDF itself remains live on the agency's file server.</span></li>
+      <li id="s5"><a href="https://wayback.archive-it.org/23481/20250929031102/https://www.consumerfinance.gov/about-us/newsroom/cfpb-finds-15-million-americans-have-medical-bills-on-their-credit-reports/" target="_blank" rel="noopener">CFPB Finds 15 Million Americans Have Medical Bills on Their Credit Reports (15M, $49B)</a> <span class="pub">&mdash; Consumer Financial Protection Bureau, April 29, 2024, archived capture (Sep 29, 2025). The release was removed from the live CFPB site; this is the full original, preserved in the Bureau's own Archive-It collection. The current live URL shows only a notice that the related rule was vacated. The same $49B and $88B figures are independently preserved in two places outside the CFPB's newsroom: the <a href="https://www.banking.senate.gov/download/medical-debt-letter&download=1" target="_blank" rel="noopener">U.S. Senate Banking Committee's March 21, 2024 letter to Director Chopra</a>, on the Senate's own server; and the author's FOIA request, confirmation ID 2943026, filed with the CFPB on May 31, 2026, seeking the deleted report, the deleted releases, and the records authorizing their removal (response pending).</span></li>
+      <li id="s6"><a href="https://www.aha.org/fact-sheets/2020-01-06-fact-sheet-uncompensated-hospital-care-cost" target="_blank" rel="noopener">Uncompensated Hospital Care Cost Fact Sheet</a> <span class="pub">&mdash; American Hospital Association (AHA Annual Survey data).</span></li>
+      <li id="s7"><a href="https://www.bls.gov/cpi/factsheets/medical-care.htm" target="_blank" rel="noopener">Measuring Price Change in the CPI: Medical Care</a> <span class="pub">&mdash; U.S. Bureau of Labor Statistics.</span></li>
+      <li id="s8"><a href="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical" target="_blank" rel="noopener">National Health Expenditure Data, Historical ($5.3T, 7.2%, 18.0% GDP, 2024)</a> <span class="pub">&mdash; CMS Office of the Actuary.</span></li>
+      <li id="s9"><a href="https://www.kff.org/health-costs/annual-family-premiums-for-employer-coverage-rise-6-in-2025-nearing-27000-with-workers-paying-6850-toward-premiums-out-of-their-paychecks/" target="_blank" rel="noopener">Annual Family Premiums Rise to $26,993 in 2025</a> <span class="pub">&mdash; KFF Employer Health Benefits Survey 2025.</span></li>
+      <li id="s10"><a href="https://www.kff.org/health-costs/2024-employer-health-benefits-survey/" target="_blank" rel="noopener">2024 Employer Health Benefits Survey (52% decade premium growth; deductibles)</a> <span class="pub">&mdash; KFF.</span></li>
+      <li id="s11"><a href="https://www.hrsa.gov/about/news/press-releases/high-quality-care-record-number-patients" target="_blank" rel="noopener">Health Centers Served Over 32.4 Million Patients in 2024 (UDS)</a> <span class="pub">&mdash; HRSA, U.S. Dept. of Health and Human Services.</span></li>
+      <li id="s12"><a href="https://www.kff.org/uninsured/issue-brief/key-facts-about-the-uninsured-population/" target="_blank" rel="noopener">Key Facts About the Uninsured Population (expansion vs. non-expansion; state rates)</a> <span class="pub">&mdash; KFF.</span></li>
+      <li id="s13"><a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/united-states_3517f35e-en.html" target="_blank" rel="noopener">Health at a Glance 2025: United States (life expectancy, per-capita spending)</a> <span class="pub">&mdash; OECD.</span></li>
+    </ol>
+  </div>
+
+</div>
+</article>
+
+<footer class="colophon">
+  <strong>THE AMERICAN UNINSURED</strong><br>
+  All figures federal or federally derived &nbsp;&middot;&nbsp; Sourced and linked above
+</footer>
+
+</body>
+</html>
